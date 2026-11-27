@@ -54,6 +54,8 @@ for spreadsheetNumber = 1:length(saltleaching)
         coeffs = coeffvalues(f);
         fittingoutput{i,spreadsheetNumber,1} = f;
         fittingoutput{i,spreadsheetNumber,2} = gof;
+        a = coeffs(1);
+        b = coeffs(2);
 
         % Define the equation f(t) - threshold = 0
         g = @(t) f(t) - threshold;
@@ -62,12 +64,13 @@ for spreadsheetNumber = 1:length(saltleaching)
         t_guess = median(x);
 
         % Solve for t
-        t_cross_days = fzero(g, t_guess);
+        %t_cross_days = fzero(g, t_guess);
+        t_cross_days = 1/b*log(threshold/a);
 
         % Fix invalid outputs
-        if isnan(t_cross_days) || t_cross_days < 0
-            t_cross_days = 0;
-        end
+        % if isnan(t_cross_days) || t_cross_days < 0
+        %     t_cross_days = 0;
+        % end
     
         %Create a new table for storing data
         if spreadsheetNumber <= 2            
@@ -82,8 +85,7 @@ for spreadsheetNumber = 1:length(saltleaching)
         R_core_mm = R_max-Polymer_thickness_mm;
         PCL_fraction = tables{i,spreadsheetNumber}.PCL_fraction(1);
         Chi_fraction = 1-PCL_fraction;
-        a = coeffs(1);
-        b = coeffs(2);
+
         % c = coeffs(3);
         % d = coeffs(4);
         R2 = gof.rsquare;
