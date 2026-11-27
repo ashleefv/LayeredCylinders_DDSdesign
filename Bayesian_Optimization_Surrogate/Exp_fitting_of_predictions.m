@@ -47,8 +47,8 @@ for spreadsheetNumber = 1:length(saltleaching)
         x = tables{i,spreadsheetNumber}.Time_days;
         y = tables{i,spreadsheetNumber}.RelRate_ug_per_day;
     
-        x = x(28:end);
-        y = y(28:end);
+        x = x(4:end); %from this time point onward, the release rate following exponential decay with R2>0.9999
+        y = y(4:end);
     
         [f, gof] = fit(x, y, 'exp1');
         coeffs = coeffvalues(f);
