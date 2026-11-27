@@ -20,9 +20,9 @@ plotyes = 'no';
 
 
 %Initializing table
-T = table([], [], [], [], [], [], [], [], [], [],[], ...
+T = table([], [], [], [], [], [], [], [], [],[], ...
     'VariableNames', {'Salt_percentage','R_core_mm','Polymer_thickness_mm', ...
-                      'PCL_fraction','Chi_fraction','a','b','c','d','t_cross_days','dataset'});
+                      'PCL_fraction','Chi_fraction','a','b','R2','t_cross_days','dataset'});
 R_max = 0.23; %mm
 threshold = 0.9; %ug/d
 
@@ -50,7 +50,7 @@ for spreadsheetNumber = 1:length(saltleaching)
         x = x(28:end);
         y = y(28:end);
     
-        [f, gof] = fit(x, y, 'exp2');
+        [f, gof] = fit(x, y, 'exp1');
         coeffs = coeffvalues(f);
         fittingoutput{i,spreadsheetNumber,1} = f;
         fittingoutput{i,spreadsheetNumber,2} = gof;
@@ -84,16 +84,16 @@ for spreadsheetNumber = 1:length(saltleaching)
         Chi_fraction = 1-PCL_fraction;
         a = coeffs(1);
         b = coeffs(2);
-        c = coeffs(3);
-        d = coeffs(4);
-
+        % c = coeffs(3);
+        % d = coeffs(4);
+        R2 = gof.rsquare;
+    
         % Create a row table
         newRow = table(Salt_percentage, R_core_mm, Polymer_thickness_mm, ...
-                       PCL_fraction, Chi_fraction, a, b, c, d,t_cross_days,dataset);
-    
+                       PCL_fraction, Chi_fraction, a, b, R2,t_cross_days,dataset);
         % Append it
         T = [T; newRow];
-    
+
     end
 end
 
